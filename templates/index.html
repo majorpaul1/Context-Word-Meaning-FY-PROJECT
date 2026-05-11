@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Analyze Your Sentence</title>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <!-- Optional JS -->
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+  <h1>Analyze Your Sentence 🔄️</h1>
+
+  <!-- Form posts to /analyze -->
+  <form method="POST">
+    <div class="mb-3">
+      <label for="sentence" class="form-label fw-bold">Sentence</label>
+      <textarea id="sentence" name="sentence" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="word" class="form-label fw-bold">Target Word</label>
+      <input id="word" type="text" name="word" class="form-control">
+    </div>
+
+    <!-- Action buttons -->
+    <button type="submit" name="action" value="wsd" class="btn btn-primary">Single Word WSD 👁️</button>
+    <button type="submit" name="action" value="compare" class="btn btn-info">Compare Dictionary vs Contextual ⚔️</button>
+    <button type="submit" name="action" value="batch" class="btn btn-success">Batch Analysis 📊</button>
+  </form>
+
+  <!-- Optional speech controls -->
+  <button onclick="startListening()">Start Listening</button>
+
+  <p id="sentenceOutput"></p>
+  <p id="duration"></p>
+
+  <select id="wordSelect"></select>
+  <button onclick="getMeaning()">Get Meaning</button>
+
+  <div id="output"></div>
+</body>
+</html>

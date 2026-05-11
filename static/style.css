@@ -1,0 +1,76 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  color: #333;
+  background-image: url(icon88.jpg); /* background image */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 40px; /* add breathing room */
+  text-align: left; /* align text to the left */
+}
+
+/* Headings */
+h1, h2 {
+  color: #3c0250;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Paragraphs */
+p {
+  font-style: italic;
+  color: #444;
+  margin-bottom: 15px;
+}
+
+/* Buttons */
+button, .btn {
+  padding: 12px 24px;
+  background-color: #7e29a5;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.2s;
+  margin: 8px 5px;
+  display: inline-block;
+}
+
+button:hover, .btn:hover {
+  background-color: #f07777;
+  transform: scale(1.05);
+}
+
+/* Dropdowns */
+select {
+  padding: 10px;
+  margin: 22px 5px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #0b0e10eb;
+  font-style: italic;
+}
+
+/* Content boxes */
+#sentence, #output {
+  margin-top: 20px;
+  padding: 15px;
+  background: rgba(236, 240, 241, 0.9);
+  border-radius: 6px;
+  text-align: left;
+  max-width: 800px;
+}
+#accuracyChart {
+  width: 100% !important;
+  max-width: 700px;
+  height: 400px !important;
+  margin: 0 auto;
+}
+.chart-container {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}

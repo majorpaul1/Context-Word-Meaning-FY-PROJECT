@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Batch Disambiguation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h2>Batch Word Disambiguifier 🦉</h2>
+
+  {% if results %}
+    <div id="output" class="mt-4">
+      <h3 class="fw-bold text-success">Results</h3>
+      <ul>
+        {% for word, meanings in results.items() %}
+          <li>
+            <strong>{{ word }}</strong>
+            <ul>
+              {% for m in meanings %}
+                <li>{{ m.definition }} (Accuracy: {{ m.accuracy }})</li>
+              {% endfor %}
+            </ul>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Compare Meanings ⚖️</title>
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <!-- Your custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h2>Compare Dictionary vs Contextual ⚖️</h2>
+  <p><strong>Sentence:</strong> {{ sentence }}</p>
+  <p><strong>Word:</strong> {{ word }}</p>
+
+  <div id="output" class="row mt-4">
+    <!-- Contextual meanings -->
+    <div class="col-md-6">
+      <h3 class="text-primary fw-bold">Contextual Meanings ✅</h3>
+      <ul>
+        {% for m in contextual %}
+          <li>
+            <strong>{{ m.definition }}</strong>
+            (Accuracy: {{ m.accuracy }})
+            {% if m.examples %}
+              <br><em>Examples: {{ m.examples|join(', ') }}</em>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+
+      <!-- Bar chart canvas -->
+      <h4 class="mt-4">Accuracy Chart 📊</h4>
+      <div class="chart-container">
+      <canvas id="accuracyChart"></canvas>
+      </div>
+
+      <!-- Hidden JSON data for chart.js -->
+      <script id="chart-labels" type="application/json">
+      {{ contextual|map(attribute='definition')|list|tojson }}
+      </script>
+      <script id="chart-data" type="application/json">
+      {{ contextual|map(attribute='accuracy')|list|map('replace','%','')|map('float')|list|tojson }}
+      </script>
+
+    </div>
+
+    <!-- Dictionary meanings -->
+    <div class="col-md-6">
+      <h3 class="text-success fw-bold">Dictionary Meanings 📕</h3>
+      <ul>
+        {% for d in dictionary %}
+          <li><strong>{{ d.definition }}</strong></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Your external chart.js file -->
+  <script src="{{ url_for('static', filename='chart.js') }}"></script>
+</body>
+</html>
